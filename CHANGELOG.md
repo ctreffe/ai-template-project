@@ -6,6 +6,9 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+- Add explicit `refine-text` for draft or passage refinement in numbered rounds,
+  with a complete revised proposal on explicit request.
+
 - Require an approved effective permission-profile default and safe client-load
   validation before saving configuration. Keep required local and authenticated
   remote Git operations in setup acceptance, with explicit exclusions and

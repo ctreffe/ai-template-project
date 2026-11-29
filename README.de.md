@@ -182,6 +182,7 @@ lies bei Bedarf nur den passenden Detailabschnitt.
 | [`commit-changes`](.agents/skills/commit-changes/SKILL.md) | Agent oder explizit | Erstellt einen regulären abgegrenzten Commit und führt den normalen Upstream-Push mit expliziter Commit-Freigabe aus, sofern der Push nicht ausgeschlossen wurde. |
 | [`record-decision`](.agents/skills/record-decision/SKILL.md) | Agent oder explizit | Dokumentiert eine dauerhafte Entscheidung im passenden Record-Typ; Entscheidungen des Quelltemplates werden an Governance geroutet. |
 | [`record-idea`](.agents/skills/record-idea/SKILL.md) | Agent oder explizit | Hält auf klaren Erfassungswunsch vorhandene Ideen im zuständigen Backlog fest; Transferrechte bleiben separat. |
+| [`refine-text`](.agents/skills/refine-text/SKILL.md) | Explizit | Überarbeitet Texte oder Abschnitte in nummerierten Runden und liefert auf ausdrücklichen Wunsch eine vollständige Neufassung. |
 | [`reuse-fixes`](.agents/skills/reuse-fixes/SKILL.md) | Agent oder explizit | Verwendet bestätigte Lösungen dieses Repositorys wieder, hält knappe Vorbeugung fest und fragt nur bei fehlender Freigabe oder blockierenden Entscheidungen nach. |
 | [`manage-codex-config`](.agents/skills/manage-codex-config/SKILL.md) | Agent oder explizit | Verwaltet die eigene Projektkonfiguration, gemeinsame Setup-/Schutzänderungen und Wiederherstellung. |
 | [`start-project`](.agents/skills/start-project/SKILL.md) | Explizit | Initialisiert ein neues, noch nicht eingerichtetes abgeleitetes Projekt anhand der erhaltenen Setup-Leitlinien. |
