@@ -110,11 +110,12 @@ unless the maintainer specifies an offline or restricted setup or a governing
 rule requires one. Preserve existing approved network settings. Source access,
 transmission and publication remain separate choices.
 
-For projects with documented closed folders, the final `start-project` step
-uses the [standard initialization profile](.agents/skills/manage-restricted-storage/SKILL.md#standard-profile-during-initialization).
-That procedure owns profile preparation, restart, recovery and required workflow
-qualification. Reuse setup answers and the pending checkpoint; initialization
-and cleanup remain pending until its active-scope and usability gates are met.
+Before configuration, apply the [host protection decision](SYNCHRONIZED_STORAGE.md#host-protection-decision).
+If protected content is unreachable without additional controls and no local
+protected work is planned, skip the extra profile and its restart. Only local
+protection needs trigger the [standard initialization profile](.agents/skills/manage-restricted-storage/SKILL.md#standard-profile-during-initialization).
+Reuse setup answers and recovery state. Unknown exposure, missing required
+protection or unverified required workflows keep setup and cleanup pending.
 
 Required Git readiness is independent of the first deliverable. Apply
 [Git setup readiness](GIT_TRANSPORT.md#setup-readiness) to the intended ongoing
@@ -445,6 +446,11 @@ Do not synchronize `temp/`.
 
 ## Required local runtime setup
 
+Follow [TOOLS.md](TOOLS.md) when tooling is needed. Verify the ignored
+`TOOLS.local.md` pointer on this host and consult the Governance registry
+before selecting an installation. A standalone checkout can use the local
+route if no verified inventory is available.
+
 During initialization, check only what the first concrete outcome needs.
 Reuse established answers; defer later tooling and do not add a mandatory
 questionnaire. General optimization has no dedicated skill; concrete recurring
@@ -471,9 +477,9 @@ Keep the generic project free of Python setup when its tasks do not need it.
 During start-project, prepare necessary custom settings through
 [manage-codex-config](.agents/skills/manage-codex-config/SKILL.md) and
 [CODEX_CONFIGURATION.md](CODEX_CONFIGURATION.md). The storage workflow
-supplies its protection delta to the same pending transaction. Reuse one
-original state and recovery plan; apply combined approved settings before
-the existing final profile restart/verification gate. Preserve user choices
+supplies any required protection changes to the same pending transaction.
+Reuse one original state and recovery plan. Combine approved settings before
+activation. Restart and verify changed profiles. Preserve user choices
 and domain rules. Optional tuning is deferred; no global config or live
 source-checkout configuration follows from this setup method.
 

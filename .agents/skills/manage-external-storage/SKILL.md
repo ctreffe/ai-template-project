@@ -16,28 +16,37 @@ project inventory.
 Use the known current project or an exact maintainer-supplied project path.
 Apply its closest rules and DATA_PRIVACY.md or SECURITY.md/EXECUTION_SAFETY.md
 where required. Read only permitted catalog entries and exact ignored mappings.
-Never inspect restricted data, intake, credentials, private worker state or
-protected projects to decide whether they are safe. Do not enumerate the sync
-root, other projects or whole sensitive catalogs. A mapping grants no access,
-destination-write, transmission, Git or publication authority; reuse existing
-authority and ask only for what the concrete action lacks.
+All `CODEX/sync/` files and folders are accessible in both host modes.
+List, search, read and hash as needed without per-file or project approval.
+This overrides local source-access gates inside sync. Keep operator-only
+work under the separate `CODEX/restricted/` tree. Do not follow links out
+of sync, inspect protected areas or use credentials on this authority.
+Apply separate rules for independent locations, provider operations,
+Git and publication.
 
 ## Setup or connect
 
 Reuse supplied identity, project ID, mappings and approved scope. Ask only for
-missing decisions; a known mapping needs no new setup questionnaire. Prepare
-the simple input/materials/optional-output layout and proposed local mappings.
+missing decisions. On setup or host change apply the
+[host protection decision](../../../SYNCHRONIZED_STORAGE.md#host-protection-decision).
+Verify selective sync and alternative routes or require effective local
+protection before activation. Keep unresolved dependencies pending.
+Map only the ordinary project root. For peer work units place each unit
+above its roles. Use only needed roles directly for a single unit unless
+local rules specify a layout. Keep handoff, session and protected areas
+separate. No profile edit or protected access follows from this skill.
 The external area is for approved agent-readable, unversioned files; keep
 repository-only classifications in the repository. Preserve existing markers
-and legacy mappings; resolve identity conflicts before any dependent operation.
+and independent source bindings. Resolve identity conflicts before use.
+Never fall back to a superseded path.
 
 Obtain missing outside-write/provider authority before creating folders or
 moving files. Use one stable catalog ID and actual location per artifact.
 Keep originals unchanged; transformations become separately cataloged materials.
 Do not synchronize temp or copy an entire repository hierarchy. Never migrate
-existing files implicitly. Keep the ordinary absolute project root in ignored storage.local.json;
-independent sources retain their separate mappings. Connecting another host
-normally changes only its root configuration and independent mappings; record durable choices in existing context/decisions, not a second
+existing files implicitly. Keep the ordinary root in ignored storage.local.json.
+Preserve separate independent mappings. Record durable choices in existing
+context or decisions without creating a second
 storage catalog. New research defaults follow the material guide.
 
 ## Check a concrete dependency
@@ -45,8 +54,9 @@ storage catalog. New research defaults follow the material guide.
 Resolve only required IDs and exact paths. Reuse still-current checks within
 the task; refresh after mapping, host, availability or conflict changes. Use
 [Test-ExternalStorage.ps1](../../../scripts/Test-ExternalStorage.ps1) with the
-exact project directory, expected ID and approved relative files; an empty
-selection checks the marker. Optional hashes require content-access approval.
+project root and expected ID. For peer units pass `-WorkUnit` and approved
+files relative to that unit. An empty selection checks the project marker.
+Hashing files in sync requires no extra approval.
 For creation, missing new files are expected: separately verify the approved
 parent/write scope rather than treating missing as failed existing-file use.
 
@@ -68,6 +78,6 @@ the suggestion is not authorization.
 ## Ordinary synchronized root
 
 Use repository-root storage.local.json for the ordinary external project area;
-input/materials PATHS.local.md files are for independent sources or explicit legacy
-migration only. Preserve domain overrides and existing access/provider limits.
+reserve input/materials PATHS.local.md for independent sources.
+Preserve independent source limits, domain workflows and provider rules.
 See SYNCHRONIZED_STORAGE.md at the repository root.

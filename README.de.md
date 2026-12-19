@@ -188,6 +188,7 @@ lies bei Bedarf nur den passenden Detailabschnitt.
 | [`start-project`](.agents/skills/start-project/SKILL.md) | Explizit | Initialisiert ein neues, noch nicht eingerichtetes abgeleitetes Projekt anhand der erhaltenen Setup-Leitlinien. |
 | [`review-project`](.agents/skills/review-project/SKILL.md) | Explizit | Erstellt eine umfassende neutrale Bestandsaufnahme des Projektzustands und der Evidenzlücken. |
 | [`manage-external-storage`](.agents/skills/manage-external-storage/SKILL.md) | Explizit | Richtet optionalen externen Speicher ein, bindet einen Host an oder prüft ausgewählte lokale Dateien. |
+| [`update-session`](.agents/skills/update-session/SKILL.md) | Explizit | Aktualisiert auf ausdrücklichen Aufruf eine freigegebene Session-Kopie des aktuellen Arbeitsstands. |
 | [`manage-restricted-storage`](.agents/skills/manage-restricted-storage/SKILL.md) | Explizit | Richtet einen gesperrten Bereich ein, pflegt freigegebene Metadaten und trennt Einrichtung von Schutznachweisen. |
 | [`investigate-question`](.agents/skills/investigate-question/SKILL.md) | Explizit | Recherchiert konkrete Projektfragen, bewertet jede verwendete Quelle und speichert einen [Recherchebericht](templates/RESEARCH_REPORT.md) mit optionalen Daten. |
 | [`sync-template`](.agents/skills/sync-template/SKILL.md) | Explizit | Vergleicht ein abgeleitetes Projekt mit seinem verifizierten Quelltemplate und übernimmt ausgewählte Änderungen unter Erhalt der Projektanpassungen. |
@@ -229,8 +230,9 @@ Dokumentiere unbedenkliche Metadaten, Provenienz und Handhabungsentscheidungen
 in `input/CATALOG.md`. Verwende das ignorierte `input/CATALOG.local.md`,
 wenn Dateinamen, Pfade oder Quellenangaben selbst sensibel sind. Externe Quellen,
 die außerhalb des Repositorys verbleiben, gehören ohne Kopie ihrer Inhalte in
-den Katalog. Nutze stabile öffentliche URLs direkt und löse logische private
-oder gerätespezifische Orte über die ignorierte `input/PATHS.local.md` auf.
+den Katalog. Nutze stabile öffentliche URLs direkt.
+Ordne den Sync-Projektordner über die ignorierte `storage.local.json` zu.
+Verwende `input/PATHS.local.md` nur für unabhängige Quellen.
 
 Assistant-Zugriff, Git-Versionierung und Veröffentlichung oder externe
 Weitergabe bleiben getrennte Maintainer-Entscheidungen. Das Verschieben einer
@@ -276,8 +278,8 @@ mit Input- oder Material-IDs.
 - **`local`** liegt in dem ignorierten Ordner `materials/local/`.
 - **`versioned`** liegt in `materials/versioned/` und darf versioniert werden.
 - **`external`** bleibt außerhalb des Repositorys an einem stabilen logischen
-  Ort im Katalog. Löse ihn je Rechner in der ignorierten
-  `materials/PATHS.local.md` auf, ausgehend von der versionierten Beispieldatei.
+  Ort im Katalog. Verwende die ignorierte `storage.local.json` für den Sync-Projektordner
+  und `materials/PATHS.local.md` für unabhängige Quellen.
 
 Verwende `materials/` nicht für Caches, wegwerfbare temporäre Dateien oder
 finale Ergebnisse; Outputs bleiben in `output/`. Hinterlege keine Zugangsdaten,

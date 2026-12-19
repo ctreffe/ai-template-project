@@ -182,6 +182,7 @@ read only a matching detail section when needed.
 | [`start-project`](.agents/skills/start-project/SKILL.md) | Explicit | Initialize a new, uninitialized derived project from the retained setup guidance. |
 | [`review-project`](.agents/skills/review-project/SKILL.md) | Explicit | Produce a comprehensive neutral inventory of project state and evidence gaps. |
 | [`manage-external-storage`](.agents/skills/manage-external-storage/SKILL.md) | Explicit | Set up optional external storage, connect a host or check selected local files. |
+| [`update-session`](.agents/skills/update-session/SKILL.md) | Explicit | Refresh an approved one-way session copy of current working-tree sources on demand. |
 | [`manage-restricted-storage`](.agents/skills/manage-restricted-storage/SKILL.md) | Explicit | Set up a restricted area, maintain approved metadata and distinguish setup from protection evidence. |
 | [`investigate-question`](.agents/skills/investigate-question/SKILL.md) | Explicit | Investigate concrete project questions, assess each used source and save a [research report](templates/RESEARCH_REPORT.md) with optional data. |
 | [`sync-template`](.agents/skills/sync-template/SKILL.md) | Explicit | Compare a derived project with its verified source template and adopt selected updates while preserving project adaptations. |
@@ -221,8 +222,9 @@ Record safe metadata, provenance and handling decisions in
 `input/CATALOG.md`. Use the ignored `input/CATALOG.local.md` when filenames,
 paths or source details are themselves sensitive. External sources that remain
 outside the repository belong in the catalog without copying their contents.
-Use stable public URLs directly and resolve logical private or device-specific
-locations through ignored `input/PATHS.local.md`.
+Use stable public URLs directly.
+Map the ordinary sync root in ignored `storage.local.json`. Reserve
+`input/PATHS.local.md` for independent sources.
 
 Assistant access, Git versioning and publication or external sharing remain
 separate maintainer decisions. Moving a file does not authorize reading,
@@ -264,8 +266,8 @@ storage state and provenance through `Based on` input or material IDs.
 - **`local`** files live in ignored `materials/local/`.
 - **`versioned`** files live in `materials/versioned/` and may be committed.
 - **`external`** files remain outside the repository at a stable logical
-  location in the catalog. Resolve that location per machine in ignored
-  `materials/PATHS.local.md`, copied from the versioned example.
+  location in the catalog. Use ignored `storage.local.json` for sync
+  and `materials/PATHS.local.md` for independent sources.
 
 Do not use `materials/` for caches, disposable temporary files or final
 deliverables; outputs remain in `output/`. Never record credentials, private

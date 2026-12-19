@@ -10,14 +10,15 @@ Ordinary task entry does not inspect or configure the client.
 | Workflow | Responsibility |
 | --- | --- |
 | manage-codex-config | Compose and validate the selected config change; preserve the original state, resolve concurrent edits and coordinate activation/recovery. |
-| start-project, when present | Select necessary project settings from existing answers; prepare them before the final protection-profile gate. Defer optional tuning. |
+| start-project | Resolve the [host protection decision](SYNCHRONIZED_STORAGE.md#host-protection-decision) before selecting necessary settings. Defer optional tuning. |
 | manage-restricted-storage, when present | Define approved protection roots/rules and required usability; supply that delta to the config owner and retain domain-specific activation/qualification. |
 | Git workflows | Use GIT_TRANSPORT.md for the qualified command route; a config recommendation supplies no Git authority. |
 
 Calls from setup/storage continue within their authorized scope, without a new
 chat or recursive call back into the caller. Reuse an existing pending transaction
-and recovery checkpoint. During initialization, combine selected ordinary settings
-and the required profile delta before applying or restarting. If nothing needs
+and recovery checkpoint. Combine necessary settings with any approved profile
+change before activation. Only a profile change needs the profile restart.
+If nothing needs
 changing, leave the file absent or unchanged. Do not block setup on optional tuning.
 
 ## Scope, trust and precedence

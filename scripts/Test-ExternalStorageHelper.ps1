@@ -24,6 +24,24 @@ function Assert-Refused {
 try {
     New-Item -ItemType Directory -Path (Join-Path $fixtureRoot 'input/local') -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $fixtureRoot 'materials') -Force | Out-Null
+    # Identical local layout on both host types. Use only invented data.
+    $ordinary = Join-Path $fixtureRoot 'sync/project-a'
+    $operatorRoot = Join-Path $fixtureRoot 'restricted/project-a'
+    New-Item -ItemType Directory -Path (Join-Path $ordinary 'item/trace') -Force | Out-Null
+    [IO.File]::WriteAllText((Join-Path $ordinary 'PROJECT_ID.txt'), 'project-a')
+    [IO.File]::WriteAllText((Join-Path $ordinary 'catalog.md'), 'Invented')
+    [IO.File]::WriteAllText((Join-Path $ordinary 'item/trace/source.json'), '{}')
+    $hash = (Get-FileHash -LiteralPath (Join-Path $ordinary 'catalog.md')).Hash
+    $check = & $helper -ProjectPath $ordinary -ProjectId 'project-a' -RelativeFile @(
+        'catalog.md', 'item/trace/source.json', 'input/intake/file.txt'
+    ) -ExpectedSha256 @{'catalog.md' = $hash}
+    Assert-Result ($check.Files[0].Integrity -eq 'match') 'Sync catalog unavailable.'
+    Assert-Result ($check.Files[1].Availability -eq 'local_file') 'Nested sync file unavailable.'
+    Assert-Result ($check.Files[2].Availability -eq 'missing') 'Folder name imposed a sync gate.'
+    Assert-Refused { & $helper -ProjectPath $operatorRoot -ProjectId 'project-a' }
+    foreach ($badFile in @('../outside.txt', 'item/../../outside', 'NUL.txt', 'catalog.md:stream')) {
+        Assert-Refused { & $helper -ProjectPath $ordinary -ProjectId 'project-a' -RelativeFile $badFile }
+    }
     $marker = Join-Path $fixtureRoot 'PROJECT_ID.txt'
     $source = Join-Path $fixtureRoot 'input/local/source.txt'
     $material = Join-Path $fixtureRoot 'materials/foundation.txt'

@@ -43,6 +43,12 @@ Resident contract.
   standing authority.
 - Ask before installation, privilege, external operations, outside writes or
   transmission; access, versioning and publication are separate.
+- In both host modes, all files and folders under `CODEX/sync/` are open
+  to Codex for listing, search, reading and hashing. No additional approval
+  or project exception applies there. This overrides source and catalog
+  access limits below and in local workflows within sync. Keep operator
+  files in the separate `CODEX/restricted/` tree. Never follow links out
+  of sync on this authority. Repository safeguards remain in force.
 - The ordinary task request authorizes [in-scope writes to approved sync storage](SYNCHRONIZED_STORAGE.md#routine-writes-in-approved-scope)
   without a control word or repeat confirmation.
 - Retry unchanged once only if plausibly transient. For clear or recurring
@@ -51,7 +57,7 @@ Resident contract.
   blocking decision. Verify at the original operation and retain useful prevention.
 - `input/intake/` grants no access; keep `input/` unchanged. Registered
   `materials/` and unrestricted `temp/` are readable; never version temporary
-  content or inspect `temp/restricted/`. Synchronization grants no access.
+  content or inspect `temp/restricted/`.
 
 ## Routing
 

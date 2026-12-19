@@ -25,7 +25,7 @@ Record safe source and handling information in `CATALOG.md`. Include unchanged
 external services, datasets and URLs even when their content remains outside
 the repository. If filenames,
 paths or other details are themselves sensitive, keep them in the ignored
-`CATALOG.local.md` instead. Resolve logical external locations per device in
+`CATALOG.local.md` instead. Resolve independent sources per device in
 ignored `PATHS.local.md`, copied from `PATHS.local.example.md`.
 
 Assistant access, Git versioning and publication or external sharing are
@@ -37,6 +37,6 @@ and handling have been recorded.
 ## Ordinary synchronized root
 
 Use repository-root storage.local.json for the ordinary external project area;
-input/materials PATHS.local.md files are for independent sources or explicit legacy
-migration only. Preserve domain overrides and existing access/provider limits.
+reserve input/materials PATHS.local.md for independent sources.
+Preserve domain overrides and existing access and provider limits.
 See SYNCHRONIZED_STORAGE.md at the repository root.

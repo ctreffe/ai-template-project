@@ -53,22 +53,26 @@ template, not a source-template maintenance checkout or an active project.
 5. Adapt `AGENTS.md` only for concrete commands, layout or validation
    differences. Retain `PROJECT_SETUP.md` and domain setup documents as the
    initialization method; no separate initialization prompt is retained.
+   First resolve the [host protection decision](../../../SYNCHRONIZED_STORAGE.md#host-protection-decision).
+   Reuse approved evidence on resume. Never inspect closed paths. If exposure
+   is unclear, keep setup and cleanup pending. Without local protection needs,
+   keep the current sandbox and skip the extra profile and its restart.
    Follow [project-local configuration](../../../PROJECT_SETUP.md#project-local-codex-configuration)
-   through manage-codex-config, combining necessary settings and the profile delta
+   through manage-codex-config only for needed settings and any profile change
    in one pending transaction. Preserve preferences and defer optional tuning;
    report saved/active/pending evidence before cleanup.
    Apply [Git setup readiness](../../../GIT_TRANSPORT.md#setup-readiness) to
    normal ongoing work: local read/staging/commit and authenticated remote
    read/fetch/actual push. Missing authority or credentials stays pending;
    only deliberate read-only scope or explicit exclusions narrow the gate.
-6. For documented closed folders, follow the
-   [standard initialization profile](../manage-restricted-storage/SKILL.md#standard-profile-during-initialization)
-   before cleanup. Resolve folders from the template layout or tracked markers;
-   do not inspect them. Reuse pending configuration and original recovery state.
-   Keep initialization and cleanup pending until the maintainer fully restarts
-   Desktop, selects the intended local profile and a fresh ordinary tool turn
-   confirms its scope. Required workflow usability must pass or be explicitly
-   excluded by the maintainer; retain pending capabilities when resuming.
+6. Only for local protection, follow the
+   [standard initialization profile](../manage-restricted-storage/SKILL.md#standard-profile-during-initialization).
+   Use documented paths or tracked markers. Reuse current qualification or
+   the pending change and original recovery state. After a profile change,
+   keep setup and cleanup pending until the maintainer fully restarts Desktop,
+   selects the profile and a fresh ordinary tool turn confirms effective scope.
+   In every mode, verify required workflows in the actual environment before
+   cleanup. Retain pending operations and explicit maintainer exclusions.
    Retain any qualified Git launcher/transport and pending operations in
    [GIT_TRANSPORT.md](../../../GIT_TRANSPORT.md), preserving existing local
    route ownership. Do not leave the accepted invocation only in task scratch.

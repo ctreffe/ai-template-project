@@ -21,9 +21,12 @@ source checkout, inspect another project or configure user/admin settings.
    For new projects recommend `auto_review` with an eligible interactive policy;
    honor explicit manual-review preferences and managed restrictions. Provider,
    trust, global profile or credential requests need their own owning scope.
-3. Reuse one pending transaction for all callers. `start-project` prepares ordinary
-   choices; `manage-restricted-storage` supplies the approved protection delta and
-   owns its qualification. Combine them before the existing final restart gate.
+3. Reuse one pending transaction. Before adding protection, apply the
+   [host protection decision](../../../SYNCHRONIZED_STORAGE.md#host-protection-decision).
+   Without local protection needs, skip the extra profile and its restart.
+   Preserve existing controls and resolve pending conflicts first.
+   For local protection, `manage-restricted-storage` supplies the approved
+   change and owns qualification. Combine settings before the profile restart.
    Do not call back into the caller, overwrite its original backup or apply a
    competing config. Leave optional tuning deferred and no-op files untouched.
 4. Prepare the exact candidate and shared recovery checkpoint. Parse the complete

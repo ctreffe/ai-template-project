@@ -1,6 +1,6 @@
 ---
 name: manage-restricted-storage
-description: Set up an optional restricted area, connect a device, maintain approved source metadata or configure and confirm a project protection profile. Use on deliberate invocation or from start-project's final profile step.
+description: Set up an optional restricted area, connect a device, maintain approved source metadata or configure and confirm a project protection profile. Use on deliberate invocation or from start-project only when local protection is needed.
 ---
 
 # Manage Restricted Storage
@@ -11,6 +11,14 @@ Pass the approved profile delta and any pending initialization transaction;
 reuse one original-state/recovery record and combine changes before restart.
 Do not call start-project or create a second config writer. Preserve local
 domain boundaries and the profile verification requirements below.
+
+Before profile work, apply the
+[host protection decision](../../../SYNCHRONIZED_STORAGE.md#host-protection-decision).
+If no local protection is needed, skip the extra profile and its restart.
+Keep metadata work separate. Leave unresolved protection pending and
+preserve existing denies and recovery state. For local protection, include
+the whole local protected project root under the applicable approval and
+operator rules. Never discover paths by inspecting protected storage.
 
 Follow AGENTS.md, the repository's input/material rules and any applicable
 privacy, security or execution guidance. Read
@@ -96,7 +104,7 @@ and usability evidence separate; reuse current evidence, with no task-entry chec
 
 When explicitly invoked `start-project` routes here, use the
 [profile procedure](references/codex-permissions.md) for the documented
-closed folders only. Reuse setup choices and skip optional area setup, new
+closed folders and any approved local protected root. Skip optional area setup, new
 catalogs and broader protection probes. Qualify only required workflow usability
 under the procedure above. Verify that local config and recovery files
 are ignored and untracked. An exact original config copy can use

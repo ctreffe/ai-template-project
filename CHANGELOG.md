@@ -6,6 +6,14 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+- Base setup and host changes on actual protection needs. Skip the extra
+  profile and its restart where protected content stays out of reach.
+
+- Add explicit update-session for approved working-tree source copies.
+
+- Use the shared storage target with both host protection models and work-unit routing
+  for approved files, with exact local work-unit checks.
+
 - Clarify that requested writes of approved files to an approved sync folder
   require no control word or repeat confirmation.
 

@@ -3,7 +3,8 @@ param(
     [string]$ProjectPath,
     [Parameter(Mandatory = $true)][string]$ProjectId,
     [string[]]$RelativeFile = @(),
-    [hashtable]$ExpectedSha256 = @{}
+    [hashtable]$ExpectedSha256 = @{},
+    [string]$WorkUnit
 )
 
 # Only exact, already authorized files. No discovery, download or provider API.
@@ -35,6 +36,24 @@ if ([IO.Path]::DirectorySeparatorChar -eq '\' -and
     throw 'Select a fully qualified local drive path without alternate streams.'
 }
 
+# TVDR-0102. Check the storage boundary before touching any marker.
+$projectDirectory = [IO.DirectoryInfo]::new($root)
+$area = $projectDirectory.Parent
+if ($root -match '(^|[\\/])restricted[. ]*([\\/]|$)') {
+    throw 'The operator area is outside ordinary storage.'
+}
+$inSync = $null -ne $area -and $area.Name -ceq 'sync' -and
+    $projectDirectory.Name -ceq $ProjectId
+
+if ($PSBoundParameters.ContainsKey('WorkUnit') -and (
+    $WorkUnit -notmatch '\A[a-zA-Z0-9](?:[a-zA-Z0-9 _-]{0,62}[a-zA-Z0-9_-])?\z' -or
+    $WorkUnit -in @('input', 'materials', 'output', 'intake', 'restricted', 'temp',
+        'CON', 'PRN', 'AUX', 'NUL', 'COM0', 'COM1', 'COM2', 'COM3', 'COM4', 'COM5',
+        'COM6', 'COM7', 'COM8', 'COM9', 'LPT0', 'LPT1', 'LPT2', 'LPT3', 'LPT4',
+        'LPT5', 'LPT6', 'LPT7', 'LPT8', 'LPT9'))) {
+    throw 'Select one ordinary work-unit folder by its exact name.'
+}
+
 $selected = @()
 foreach ($relative in $RelativeFile) {
     $normalized = $relative.Replace('\', '/')
@@ -43,9 +62,17 @@ foreach ($relative in $RelativeFile) {
         @($segments | Where-Object {
             $_ -in @('', '.', '..') -or $_ -match '[. ]\z'
         }).Count -gt 0 -or
+        @($segments | Where-Object {
+            $_ -match '^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(\.|$)'
+        }).Count -gt 0) {
+        throw 'Select an exact relative file without traversal or device names.'
+    }
+    # Outside the ordinary sync tree retain the original independent-source policy.
+    if (-not $inSync -and (
         $normalized -match '\Ainput/(intake|restricted)(/|$)' -or
-        $normalized -notmatch '\A(input/|materials/|output/).+\z') {
-        throw 'Select exact files below approved input, materials or deliberate output; traversal and other zones are refused.'
+        ($WorkUnit -and @($segments | Where-Object { $_ -in @('intake', 'restricted', 'temp', '.git', '.codex', '.aws') }).Count -gt 0) -or
+        $normalized -notmatch '\A(input/|materials/|output/).+\z')) {
+        throw 'Use an approved file role for independent locations.'
     }
     $selected += $normalized
 }
@@ -98,12 +125,15 @@ if ($projectState -eq 'directory') {
     } else { $projectState = 'marker_' + $markerState }
 }
 
+$selectionRoot = $root
+if ($WorkUnit) { $selectionRoot = Join-Path $root $WorkUnit }
+
 $results = @()
 for ($index = 0; $index -lt $selected.Count; $index++) {
     $state = 'not_checked'
     $integrity = 'not_checked'
     if ($projectState -eq 'verified') {
-        $filePath = Join-Path $root $selected[$index]
+        $filePath = Join-Path $selectionRoot $selected[$index]
         $state = Get-LocalPathState -Path $filePath
         if ($state -eq 'local_file' -and $ExpectedSha256.ContainsKey($selected[$index])) {
             try {
