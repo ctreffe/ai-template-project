@@ -80,3 +80,6 @@ deliverables/
 
 # Device-local ordinary synchronized project root
 /storage.local.json
+
+# Device-local tool inventory or pointer
+/TOOLS.local.md

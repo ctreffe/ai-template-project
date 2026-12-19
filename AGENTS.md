@@ -84,6 +84,24 @@ Resident contract.
   setup/storage deltas; one owner preserves existing settings and recovery.
   Ordinary task entry does not configure the client.
 
+## Tool selection
+
+When selecting, setting up or troubleshooting tooling, follow
+[TOOLS.md](TOOLS.md) automatically. Before asking for paths or proposing
+installation, consult the Governance catalog and host inventory via
+`TOOLS.local.md`. This read-only lookup needs no extra approval. Keep
+project requirements and verified bindings first. Skip the lookup at
+ordinary task entry when no tool decision is needed.
+
+## Codex chat titles
+
+For a new Codex project chat, use the chat-title tool in the first working
+turn to set `[Project name] Specific task`. Use the full project name shown
+in Codex on the host. If the requested work is unclear, ask one focused
+question and set the title after the reply. Honor an explicit title. Apply
+local disclosure rules to both parts. If the project name cannot be
+established or the tool is unavailable, skip the title update.
+
 ## Writing
 
 Write as long as needed and as short as possible for the purpose and audience.

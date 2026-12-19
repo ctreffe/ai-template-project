@@ -5,6 +5,11 @@ description: Initialize an uninitialized working repository from its retained se
 
 # Start Project
 
+For the first required runtime or tool, follow [TOOLS.md](../../../TOOLS.md)
+automatically. Seed the ignored `TOOLS.local.md` from a verified location
+when available. Consult the Governance catalog and inventory before
+requesting paths or proposing installation. Preserve project requirements.
+
 Verify that this is an uninitialized working repository created from a source
 template, not a source-template maintenance checkout or an active project.
 

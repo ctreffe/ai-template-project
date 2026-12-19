@@ -1,5 +1,8 @@
 # Validation
 
+For tool setup or a missing runtime, follow [TOOLS.md](TOOLS.md) and consult
+the shared host inventory before proposing a new installation.
+
 ## Codex skill validation: first use
 
 Only prepare this Python tool environment when a task edits a Codex skill and

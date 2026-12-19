@@ -5,6 +5,11 @@ description: Create a new local derived-project repository from a regular source
 
 # Create Local Project
 
+When handing off to setup, use [TOOLS.md](../../../TOOLS.md) to pass the
+verified Governance inventory location, if available. Recalculate the
+ignored `TOOLS.local.md` link relative to the new project during setup.
+Never copy the template's relative link verbatim or its local environment.
+
 Confirm the source template, target path, target emptiness and intended local-only
 Git state. Create the project with history preserved through a local clone that
 does not share object storage, remove the inherited remote and verify that no
