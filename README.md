@@ -65,6 +65,7 @@ The public AI templates form a small templateverse: a family of related template
 - [AI Project Template](https://github.com/ctreffe/ai-template-project) is the generic starting point for structured project work, research, planning, concept work, process design and mixed projects.
 - [AI Dev Template](https://github.com/ctreffe/ai-template-dev) is for development-oriented projects where code, scripts, automation, validation, architecture or release workflows are central.
 - [AI Documentation Template](https://github.com/ctreffe/ai-template-docs) is for technical documentation projects such as user guides, admin guides, operating procedures, tutorials, migration guides and documentation sites.
+- [AI Workdesk Template](https://github.com/ctreffe/ai-template-workdesk) organizes related tasks in a lasting workspace with reusable resources and flexible tools.
 
 ## When to Use This Template
 
